@@ -1,12 +1,10 @@
 #include "../../general/read_input.h"
 
 #include <algorithm>
-#include <cstdint>
 #include <cstdio>
 
 #include <charconv>
 #include <string>
-#include <string_view>
 #include <vector>
 
 namespace advent_of_code {
@@ -48,7 +46,7 @@ namespace advent_of_code {
 int main(void) {
 	std::vector<std::string> input;
 	std::string answer_1, answer_2;
-	int result = advent_of_code::read_input(input);
+	const int result = advent_of_code::read_input(input);
 	if (result != 0) {
 		return -1;
 	}

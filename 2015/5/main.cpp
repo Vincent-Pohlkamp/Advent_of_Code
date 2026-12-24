@@ -1,0 +1,77 @@
+#include "../../general/read_input.h"
+
+#include <cstdint>
+#include <cstdio>
+
+#include <string>
+#include <string_view>
+#include <vector>
+#include <algorithm>
+
+namespace advent_of_code{
+	std::string part1(const std::vector<std::string>& input){
+		constexpr static const char vowels[] = {'a', 'e', 'i', 'o', 'u'};
+		constexpr static const char* naughty_strings[] = {"ab", "cd", "pq", "xy"};
+		size_t count = 0;
+		size_t double_letter_count = 0, vowels_present_count = 0, naughty_count = 0;
+		for (const std::string& s : input) {
+			bool double_letter = false, vowels_present = false, naughty = false;
+			for (size_t i = 0; i < s.size() - 1; i++) {
+				if (s.empty()) {
+					break;
+				}
+
+				const char c = s.at(i), c2 = s.at(i + 1);
+				size_t vowel_count = 0;
+				if (c == c2) {
+					double_letter = true;
+					double_letter_count++;
+				}
+				
+				for (const char& v : vowels) {
+					vowel_count += std::count(s.begin(), s.end(), v);
+				}
+				if (vowel_count >= 3) {
+					vowels_present = true;
+					vowels_present_count++;
+				}
+
+				for (const char* str : naughty_strings) {
+					if (s.find(str) != std::string::npos) {
+						naughty = true;
+						naughty_count++;
+					}
+				}
+			}
+
+			if (double_letter && vowels_present && !naughty) {
+				count++;
+			}
+		}
+
+		return std::to_string(count);
+	};
+
+	std::string part2(const std::vector<std::string>& input){
+		return std::string();
+	};
+}//namespace advent_of_code
+
+int main(void) {
+	std::vector<std::string> input;
+	std::string answer_1, answer_2;
+	const int result = advent_of_code::read_input(input);
+	if (result != 0) {
+		return -1;
+	}
+
+	answer_1 = advent_of_code::part1(input);
+	printf("part 1: %s\n", answer_1.c_str() );
+
+	answer_2 = advent_of_code::part2(input);
+	printf("part 2: %s\n", answer_2.c_str() );
+
+	printf("press any key to continue...\n\n");
+	(void)getchar();
+	return 0;
+}

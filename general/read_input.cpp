@@ -19,7 +19,7 @@ namespace advent_of_code {
 
 		input.push_back(std::string() );
 		while ( (c = fgetc(file1) ) != EOF) {
-			if (c == '\n') {
+			if (c == '\n' && !input.back().empty()) {
 				input.push_back(std::string() );
 			}
 			else {
