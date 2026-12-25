@@ -13,34 +13,30 @@ namespace advent_of_code{
 		constexpr static const char vowels[] = {'a', 'e', 'i', 'o', 'u'};
 		constexpr static const char* naughty_strings[] = {"ab", "cd", "pq", "xy"};
 		size_t count = 0;
-		size_t double_letter_count = 0, vowels_present_count = 0, naughty_count = 0;
 		for (const std::string& s : input) {
 			bool double_letter = false, vowels_present = false, naughty = false;
+			size_t vowel_count = 0;
 			for (size_t i = 0; i < s.size() - 1; i++) {
 				if (s.empty()) {
 					break;
 				}
 
 				const char c = s.at(i), c2 = s.at(i + 1);
-				size_t vowel_count = 0;
 				if (c == c2) {
 					double_letter = true;
-					double_letter_count++;
 				}
+			}
 				
-				for (const char& v : vowels) {
-					vowel_count += std::count(s.begin(), s.end(), v);
-				}
-				if (vowel_count >= 3) {
-					vowels_present = true;
-					vowels_present_count++;
-				}
+			for (const char& v : vowels) {
+				vowel_count += std::count(s.begin(), s.end(), v);
+			}
+			if (vowel_count >= 3) {
+				vowels_present = true;
+			}
 
-				for (const char* str : naughty_strings) {
-					if (s.find(str) != std::string::npos) {
-						naughty = true;
-						naughty_count++;
-					}
+			for (const char* str : naughty_strings) {
+				if (s.find(str) != std::string::npos) {
+					naughty = true;
 				}
 			}
 
@@ -53,7 +49,27 @@ namespace advent_of_code{
 	};
 
 	std::string part2(const std::vector<std::string>& input){
-		return std::string();
+		size_t count = 0;
+		for (const std::string& s : input) {
+			;
+			for (size_t i = 0; i < s.size() - 2; i++) {
+				if (s.empty()) {
+					break;
+				}
+
+				const char c[3] = {s.at(i), s.at(i + 1), s.at(i + 2)};
+				if (c[0] == c[2] && c[0] != c[1]) {
+					//double_letter = true;
+					//double_letter_count++;
+				}
+			}
+				
+			if () {
+				count++;
+			}
+		}
+
+		return std::to_string(count);
 	};
 }//namespace advent_of_code
 
