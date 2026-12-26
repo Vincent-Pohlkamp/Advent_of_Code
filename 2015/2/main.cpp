@@ -1,8 +1,8 @@
 #include "../../general/read_input.h"
 
-#include <algorithm>
 #include <cstdio>
 
+#include <algorithm>
 #include <charconv>
 #include <string>
 #include <vector>

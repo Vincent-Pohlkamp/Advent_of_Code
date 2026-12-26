@@ -1,15 +1,13 @@
 #include "../../general/read_input.h"
 
-#include <cstdint>
 #include <cstdio>
 
-#include <string>
-#include <string_view>
-#include <vector>
 #include <algorithm>
+#include <string>
+#include <vector>
 
-namespace advent_of_code{
-	std::string part1(const std::vector<std::string>& input){
+namespace advent_of_code {
+	std::string part1(const std::vector<std::string>& input) {
 		constexpr static const char vowels[] = {'a', 'e', 'i', 'o', 'u'};
 		constexpr static const char* naughty_strings[] = {"ab", "cd", "pq", "xy"};
 		size_t count = 0;
@@ -26,7 +24,7 @@ namespace advent_of_code{
 					double_letter = true;
 				}
 			}
-				
+
 			for (const char& v : vowels) {
 				vowel_count += std::count(s.begin(), s.end(), v);
 			}
@@ -48,23 +46,26 @@ namespace advent_of_code{
 		return std::to_string(count);
 	};
 
-	std::string part2(const std::vector<std::string>& input){
+	std::string part2(const std::vector<std::string>& input) {
 		size_t count = 0;
 		for (const std::string& s : input) {
-			;
+			bool repeat_letter = false, repeat_pair = false;
 			for (size_t i = 0; i < s.size() - 2; i++) {
-				if (s.empty()) {
+				if (s.empty() || (repeat_letter && repeat_pair)) {
 					break;
 				}
 
 				const char c[3] = {s.at(i), s.at(i + 1), s.at(i + 2)};
-				if (c[0] == c[2] && c[0] != c[1]) {
-					//double_letter = true;
-					//double_letter_count++;
+				if (c[0] == c[2]) {
+					repeat_letter = true;
+				}
+
+				if (s.find(s.substr(i, 2), i + 2) != std::string::npos) {
+					repeat_pair = true;;
 				}
 			}
-				
-			if () {
+
+			if (repeat_letter && repeat_pair) {
 				count++;
 			}
 		}
@@ -82,10 +83,10 @@ int main(void) {
 	}
 
 	answer_1 = advent_of_code::part1(input);
-	printf("part 1: %s\n", answer_1.c_str() );
+	printf("part 1: %s\n", answer_1.c_str());
 
 	answer_2 = advent_of_code::part2(input);
-	printf("part 2: %s\n", answer_2.c_str() );
+	printf("part 2: %s\n", answer_2.c_str());
 
 	printf("press any key to continue...\n\n");
 	(void)getchar();

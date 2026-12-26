@@ -1,0 +1,12 @@
+{
+	"C_Cpp.codeAnalysis.clangTidy.checks.disabled": [
+		"altera-*",
+		"android-*",
+		"llvmlibc-*",
+		"modernize-use-trailing-return-type",
+		"fuchsia-overloaded-operator",
+		"fuchsia-default-arguments-calls",
+		"modernize-redundant-void-arg",
+		"abseil-string-find-str-contains"
+	]
+}
