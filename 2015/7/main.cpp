@@ -27,7 +27,7 @@ namespace advent_of_code {
 	};
 
 	std::string part1(const std::vector<std::string>& input) {
-		size_t count = 0;
+		size_t result = 0;
 		std::vector<advent_of_code::struct_puzzle> puzzle_struct_vector;
 		for (const std::string& s : input) {
 			std::istringstream stream = std::istringstream(s);
@@ -167,16 +167,16 @@ namespace advent_of_code {
 
 		for (const advent_of_code::struct_puzzle& s : puzzle_struct_vector) {
 			if (s.name_out == "a") {
-				count = s.data_out;
+				result = s.data_out;
 				break;
 			}
 		}
 
-		return std::to_string(count & UINT16_MAX);
+		return std::to_string(result);
 	};
 
 	std::string part2(const std::vector<std::string>& input, const std::string& answer_1) {
-		size_t count = 0;
+		size_t result = 0;
 		std::vector<advent_of_code::struct_puzzle> puzzle_struct_vector;
 		for (const std::string& s : input) {
 			std::istringstream stream = std::istringstream(s);
@@ -320,12 +320,12 @@ namespace advent_of_code {
 
 		for (const advent_of_code::struct_puzzle& s : puzzle_struct_vector) {
 			if (s.name_out == "a") {
-				count = s.data_out;
+				result = s.data_out;
 				break;
 			}
 		}
 
-		return std::to_string(count & UINT16_MAX);
+		return std::to_string(result & UINT16_MAX);
 	};
 }//namespace advent_of_code
 

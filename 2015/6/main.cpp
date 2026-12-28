@@ -10,7 +10,7 @@
 namespace advent_of_code {
 	std::string part1(const std::vector<std::string>& input) {
 		bool light[1000][1000] = {};
-		size_t count = 0;
+		size_t result = 0;
 
 		for (const std::string& s : input) {
 			size_t corners[4] = {}, index = 0, comma[2] = {};
@@ -53,17 +53,17 @@ namespace advent_of_code {
 		for (size_t i = 0; i < 1000; i++) {
 			for (size_t j = 0; j < 1000; j++) {
 				if (light[i][j]) {
-					count++;
+					result++;
 				}
 			}
 		}
 
-		return std::to_string(count);
+		return std::to_string(result);
 	};
 
 	std::string part2(const std::vector<std::string>& input) {
 		size_t light[1000][1000] = {};
-		size_t count = 0;
+		size_t result = 0;
 
 		for (const std::string& s : input) {
 			size_t corners[4] = {}, index = 0, comma[2] = {};
@@ -113,11 +113,11 @@ namespace advent_of_code {
 
 		for (size_t i = 0; i < 1000; i++) {
 			for (size_t j = 0; j < 1000; j++) {
-				count += light[i][j];
+				result += light[i][j];
 			}
 		}
 
-		return std::to_string(count);
+		return std::to_string(result);
 	};
 }//namespace advent_of_code
 

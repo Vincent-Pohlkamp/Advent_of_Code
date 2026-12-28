@@ -10,7 +10,7 @@ namespace advent_of_code {
 	std::string part1(const std::vector<std::string>& input) {
 		constexpr static const char vowels[] = {'a', 'e', 'i', 'o', 'u'};
 		constexpr static const char* naughty_strings[] = {"ab", "cd", "pq", "xy"};
-		size_t count = 0;
+		size_t result = 0;
 		for (const std::string& s : input) {
 			bool double_letter = false, vowels_present = false, naughty = false;
 			size_t vowel_count = 0;
@@ -39,15 +39,15 @@ namespace advent_of_code {
 			}
 
 			if (double_letter && vowels_present && !naughty) {
-				count++;
+				result++;
 			}
 		}
 
-		return std::to_string(count);
+		return std::to_string(result);
 	};
 
 	std::string part2(const std::vector<std::string>& input) {
-		size_t count = 0;
+		size_t result = 0;
 		for (const std::string& s : input) {
 			bool repeat_letter = false, repeat_pair = false;
 			for (size_t i = 0; i < s.size() - 2; i++) {
@@ -66,11 +66,11 @@ namespace advent_of_code {
 			}
 
 			if (repeat_letter && repeat_pair) {
-				count++;
+				result++;
 			}
 		}
 
-		return std::to_string(count);
+		return std::to_string(result);
 	};
 }//namespace advent_of_code
 
