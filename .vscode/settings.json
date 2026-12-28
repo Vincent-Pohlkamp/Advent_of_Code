@@ -7,6 +7,8 @@
 		"fuchsia-overloaded-operator",
 		"fuchsia-default-arguments-calls",
 		"modernize-redundant-void-arg",
-		"abseil-string-find-str-contains"
+		"abseil-string-find-str-contains",
+		"misc-use-internal-linkage",
+		"readability-uppercase-literal-suffix"
 	]
 }

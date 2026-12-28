@@ -5,11 +5,11 @@ Advent Of Code solutions. Requires C++17 or newer.
 
 ## Current progress
 ### number of stars
-- Total: 9
-- 2015: 9
+- Total: 11
+- 2015: 11
 
 ### C++
-Done: 2015 days 1-3, days 5-6\
+Done: 2015 days 1-3, days 5-6, day 7 part 1\
 Todo: 2015 days 4 and 7-25, 2016-current year
 
 ### C
